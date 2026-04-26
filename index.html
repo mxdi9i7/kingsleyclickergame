@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Clicker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Neon Clicker</p>
+        <h1>Build your LED empire one click at a time.</h1>
+        <p class="intro">
+          Click the core, buy upgrades, and watch the background evolve as your
+          score passes each power threshold.
+        </p>
+
+        <div class="stats-grid" aria-live="polite">
+          <article>
+            <span>Total Energy</span>
+            <strong id="count">0</strong>
+          </article>
+          <article>
+            <span>Per Click</span>
+            <strong id="per-click">1</strong>
+          </article>
+          <article>
+            <span>Per Second</span>
+            <strong id="per-second">0</strong>
+          </article>
+        </div>
+
+        <div class="click-zone">
+          <button id="click-button" class="click-button" type="button">
+            <span class="button-core"></span>
+            <span class="button-label">Click</span>
+          </button>
+          <div id="pop-layer" class="pop-layer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="shop-card" aria-labelledby="shop-title">
+        <div class="shop-heading">
+          <p class="eyebrow">Upgrade Shop</p>
+          <h2 id="shop-title">Spend energy</h2>
+        </div>
+
+        <div class="shop-list">
+          <button class="shop-item" type="button" data-upgrade="click">
+            <span>
+              <strong>Power Glove</strong>
+              <small>+1 energy per manual click</small>
+            </span>
+            <span class="price" id="click-price">25</span>
+          </button>
+
+          <button class="shop-item" type="button" data-upgrade="auto">
+            <span>
+              <strong>Auto Tapper</strong>
+              <small>+1 automatic click per second</small>
+            </span>
+            <span class="price" id="auto-price">50</span>
+          </button>
+
+          <button class="shop-item" type="button" data-upgrade="generator">
+            <span>
+              <strong>Neon Generator</strong>
+              <small>+10 energy per second</small>
+            </span>
+            <span class="price" id="generator-price">250</span>
+          </button>
+        </div>
+
+        <p id="status-message" class="status-message">
+          Reach 100 energy to unlock the first LED shift.
+        </p>
+      </aside>
+    </main>
+
+    <div id="bonus-layer" class="bonus-layer" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
